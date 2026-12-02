@@ -1,0 +1,75 @@
+{
+  "id": "fvtt-google-sheet-sync",
+  "title": "FVTT Google Sheets Sync｜角色卡試算表同步",
+  "description": "Connect a dnd5e character to a Google Sheets tab with two-way field synchronization.",
+  "version": "0.1.0",
+  "url": "https://github.com/pk991233/fvtt-google-sheet-sync",
+  "manifest": "https://github.com/pk991233/fvtt-google-sheet-sync/releases/latest/download/module.json",
+  "download": "https://github.com/pk991233/fvtt-google-sheet-sync/releases/download/v0.1.0/fvtt-google-sheet-sync.zip",
+  "authors": [
+    {
+      "name": "pk991233"
+    }
+  ],
+  "compatibility": {
+    "minimum": "13.339",
+    "verified": "13.351",
+    "maximum": "13"
+  },
+  "relationships": {
+    "systems": [
+      {
+        "id": "dnd5e",
+        "type": "system",
+        "compatibility": {
+          "minimum": "5.0.0",
+          "verified": "5.3.3",
+          "maximum": "5.99.99"
+        }
+      }
+    ]
+  },
+  "esmodules": [
+    "scripts/main.mjs"
+  ],
+  "styles": [
+    "styles/module.css"
+  ],
+  "languages": [
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    },
+    {
+      "lang": "zh-tw",
+      "name": "繁體中文",
+      "path": "lang/zh-tw.json"
+    },
+    {
+      "lang": "zh-cn",
+      "name": "简体中文",
+      "path": "lang/zh-cn.json"
+    },
+    {
+      "lang": "zh-TW",
+      "name": "繁體中文",
+      "path": "lang/zh-tw.json"
+    },
+    {
+      "lang": "zh-CN",
+      "name": "简体中文",
+      "path": "lang/zh-cn.json"
+    },
+    {
+      "lang": "cn",
+      "name": "简体中文",
+      "path": "lang/zh-cn.json"
+    },
+    {
+      "lang": "zh",
+      "name": "简体中文",
+      "path": "lang/zh-cn.json"
+    }
+  ]
+}

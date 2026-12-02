@@ -1,0 +1,4 @@
+.fgs-panel { display: grid; gap: .5rem; max-height: 62vh; overflow: auto; padding: .25rem; }
+.fgs-panel .fgs-row { display: grid; grid-template-columns: minmax(7em, 1fr) 2fr; align-items: center; gap: .65rem; margin: .3rem 0; }
+.fgs-panel summary { cursor: pointer; font-weight: bold; }
+.fgs-panel fieldset { display: grid; gap: .3rem; }

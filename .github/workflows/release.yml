@@ -1,0 +1,38 @@
+name: Publish Foundry module
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - module.json
+      - .github/workflows/release.yml
+permissions:
+  contents: write
+concurrency: foundry-release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify and package
+        run: |
+          set -euo pipefail
+          node --test tests/*.test.mjs
+          git diff --exit-code -- lang/
+          for f in scripts/*.mjs; do node --check "$f"; done
+          node --check < bridge/Code.gs
+          zip -qr fvtt-google-sheet-sync.zip module.json README.md scripts styles lang bridge
+          unzip -tq fvtt-google-sheet-sync.zip
+          unzip -p fvtt-google-sheet-sync.zip module.json | cmp - module.json
+      - name: Release and verify public downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v$(jq -r .version module.json)"
+          gh release create "$tag" module.json fvtt-google-sheet-sync.zip --target "$GITHUB_SHA" --title "$tag · FVTT Google Sheets Sync" --notes "角色卡與 Google 試算表雙向同步。萬象界域角色卡預設與安裝步驟請見 README。"
+          for file in module.json fvtt-google-sheet-sync.zip; do
+            curl -fsSL --retry 8 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file" -o "$RUNNER_TEMP/$file"
+            cmp "$RUNNER_TEMP/$file" "$file"
+          done
+          curl -fsSL --retry 8 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/latest/download/module.json" | cmp - module.json
